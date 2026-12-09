@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Radar de Clientes — Néctar.IA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #0B0B10;
+      color: #F4F4F5;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gold-glow {
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.14);
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased pb-24 selection:bg-amber-500 selection:text-zinc-950">
+
+  <!-- CABEÇALHO -->
+  <header class="sticky top-0 z-30 bg-[#0B0B10]/95 backdrop-blur border-b border-zinc-800/80 px-4 py-3.5">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-zinc-950 flex items-center justify-center font-black text-xl shadow-lg shadow-amber-500/20">
+          N
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-black text-base sm:text-lg tracking-tight text-white">Radar de Clientes</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-full">Néctar.IA</span>
+          </div>
+          <p class="text-[11px] text-zinc-400">Prospecção Local Sem Bloqueio (Google + Instagram + Maps)</p>
+        </div>
+      </div>
+
+      <button onclick="toggleOfferModal()" class="bg-zinc-900 hover:bg-zinc-800 text-amber-400 border border-amber-500/30 font-bold text-[11px] px-3 py-2 rounded-xl transition">
+        💼 Modo Produto
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 pt-6 space-y-6">
+
+    <!-- BLOCO 1: CONFIGURADOR DE BUSCA -->
+    <section class="bg-[#14151F] border border-zinc-800 rounded-3xl p-5 space-y-4 gold-glow">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-black uppercase tracking-wider text-amber-400">1. Escolha o Alvo da Prospecção</h2>
+        <span class="text-[11px] text-zinc-400">100% Grátis • Zero Risco</span>
+      </div>
+
+      <!-- ATALHOS RÁPIDOS DE NICHO -->
+      <div class="space-y-1.5">
+        <label class="block text-[11px] font-bold text-zinc-400">Nichos prontos (clique para preencher):</label>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="setPreset('pizzaria', '"pizzaria" OR "delivery" OR "hamburgueria"')" class="preset-btn text-xs bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 border border-zinc-700 px-3 py-1.5 rounded-xl font-bold transition">
+            🍕 Pizzarias & Lanches
+          </button>
+          <button onclick="setPreset('oficina', '"oficina" OR "mecânica" OR "autopeças" OR "alinhamento"')" class="preset-btn text-xs bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 border border-zinc-700 px-3 py-1.5 rounded-xl font-bold transition">
+            🔧 Oficinas & Autopeças
+          </button>
+          <button onclick="setPreset('clima', '"refrigeração" OR "ar condicionado" OR "climatização"')" class="preset-btn text-xs bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 border border-zinc-700 px-3 py-1.5 rounded-xl font-bold transition">
+            ❄️ Ar-Condicionado
+          </button>
+          <button onclick="setPreset('vidracaria', '"vidraçaria" OR "serralheria" OR "marcenaria" OR "móveis planejados"')" class="preset-btn text-xs bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 border border-zinc-700 px-3 py-1.5 rounded-xl font-bold transition">
+            📐 Vidraçaria & Marcenaria
+          </button>
+          <button onclick="setPreset('pet', '"pet shop" OR "banho e tosa" OR "clínica veterinária"')" class="preset-btn text-xs bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 border border-zinc-700 px-3 py-1.5 rounded-xl font-bold transition">
+            🐾 Pet Shop & Vet
+          </button>
+          <button onclick="setPreset('deposito', '"material de construção" OR "depósito" OR "madeireira"')" class="preset-btn text-xs bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 border border-zinc-700 px-3 py-1.5 rounded-xl font-bold transition">
+            🧱 Depósitos & Construção
+          </button>
+        </div>
+      </div>
+
+      <!-- CAMPOS DE CIDADE, BAIRRO E PALAVRAS -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="block text-[11px] font-bold text-zinc-400 mb-1">Cidade Alvo</label>
+          <input id="cityInput" type="text" value="São Luís" oninput="updateQueries()"
+                 class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-zinc-400 mb-1">Bairro (Opcional)</label>
+          <input id="neighborhoodInput" type="text" placeholder="Ex: Cohama, Turu, Renascença..." oninput="updateQueries()"
+                 class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-zinc-400 mb-1">DDD (Filtrar c/ Zap na Bio)</label>
+          <input id="dddInput" type="text" value="98" oninput="updateQueries()"
+                 class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-bold text-zinc-400 mb-1">Palavras-chave do Nicho (pode editar livremente)</label>
+        <input id="keywordsInput" type="text" value='"pizzaria" OR "delivery" OR "hamburgueria"' oninput="updateQueries()"
+               class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-amber-300 font-mono outline-none" />
+      </div>
+
+      <!-- BOTÕES DE DISPARO DE BUSCA EM 1 CLIQUE -->
+      <div class="pt-2 space-y-2.5">
+        <span class="block text-[11px] font-bold text-zinc-400">Clique para abrir a lista filtrada direto no Google / Maps:</span>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <a id="btnInstaAll" href="#" target="_blank"
+             class="bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs py-3 px-4 rounded-xl text-center transition active:scale-95 flex items-center justify-center gap-1.5">
+            <span>📸 Perfis Instagram (Geral)</span>
+          </a>
+          <a id="btnInstaZap" href="#" target="_blank"
+             class="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-xs py-3 px-4 rounded-xl text-center transition active:scale-95 flex items-center justify-center gap-1.5">
+            <span>📲 Instagram c/ DDD na Bio</span>
+          </a>
+          <a id="btnGoogleMaps" href="#" target="_blank"
+             class="bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700 font-bold text-xs py-3 px-4 rounded-xl text-center transition active:scale-95 flex items-center justify-center gap-1.5">
+            <span>📍 Google Maps + Telefones</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- CAIXA DO COMANDO GERADO (PARA COPIAR SE QUISER) -->
+      <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-3 flex items-center justify-between gap-2">
+        <code id="dorkPreview" class="text-[11px] text-zinc-400 break-all"></code>
+        <button onclick="copyDork()" class="shrink-0 bg-zinc-800 hover:bg-zinc-700 text-amber-400 text-[11px] font-bold px-3 py-1.5 rounded-lg transition">
+          Copiar Comando
+        </button>
+      </div>
+    </section>
+
+    <!-- BLOCO 2: CRM RÁPIDO DE PROSPECÇÃO (SALVA NO NAVEGADOR) -->
+    <section class="bg-[#14151F] border border-zinc-800 rounded-3xl p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-black uppercase tracking-wider text-amber-400">2. Mini-CRM de Abordagem Rápida</h2>
+          <p class="text-xs text-zinc-400">Achou um perfil bom? Salve aqui e dispare a abordagem pronta no WhatsApp em 1 toque.</p>
+        </div>
+        <button onclick="exportCSV()" class="self-start sm:self-auto bg-zinc-800 hover:bg-zinc-700 text-emerald-400 border border-emerald-500/30 font-bold text-xs px-3 py-2 rounded-xl transition">
+          📥 Baixar Planilha (CSV)
+        </button>
+      </div>
+
+      <!-- FORMULÁRIO DE ADIÇÃO RÁPIDA DE LEAD -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-zinc-950/70 p-3.5 rounded-2xl border border-zinc-800/80">
+        <input id="leadName" type="text" placeholder="Nome da Loja (ex: Pizzaria Bella)"
+               class="sm:col-span-4 bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+        <input id="leadInsta" type="text" placeholder="@instagram"
+               class="sm:col-span-3 bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+        <input id="leadPhone" type="tel" placeholder="WhatsApp (ex: 98988887777)"
+               class="sm:col-span-3 bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+        <button onclick="addLead()"
+                class="sm:col-span-2 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs py-2 px-3 rounded-xl transition">
+          + Salvar
+        </button>
+      </div>
+
+      <!-- SELETOR DE SCRIPT DE ABORDAGEM -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-zinc-400 font-bold">Script automático do botão Zap:</span>
+        <select id="scriptSelect" class="bg-zinc-900 border border-zinc-700 text-amber-300 font-bold rounded-xl px-3 py-1.5 text-xs outline-none">
+          <option value="pizza">🍕 Oferta PizzaCheck (Sem taxa de app + Teste 5 dias)</option>
+          <option value="auto">🔧 Oferta AutoCheck Pro (Orçamento com foto no Zap)</option>
+          <option value="geral">🚀 Oferta Sistema Sob Medida Néctar.IA</option>
+        </select>
+      </div>
+
+      <!-- LISTA DE LEADS SALVOS -->
+      <div id="leadsList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- DICA DE EXTRAÇÃO EM MASSA GRATUITA -->
+    <section class="bg-zinc-900/60 border border-zinc-800 rounded-2xl p-4 space-y-1.5">
+      <h3 class="text-xs font-extrabold text-amber-400">💡 Dica para puxar 100+ contatos de uma vez (Grátis no PC):</h3>
+      <p class="text-xs text-zinc-400 leading-relaxed">
+        No Google Chrome do computador, instale a extensão gratuita <strong class="text-zinc-200">Instant Data Scraper</strong>. Clique em <strong class="text-zinc-200">"Perfis Instagram (Geral)"</strong> acima, abra a extensão e ela extrai automaticamente todos os <code class="text-amber-300">@usuarios</code>, nomes e bios da página para Excel/CSV sem tocar na sua conta do Instagram.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- MODAL: COMO VENDER ISSO COMO PRODUTO DA NÉCTAR.IA -->
+  <div id="offerModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#14151F] border border-amber-500/40 rounded-3xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-amber-400">💼 Como Vender o "Radar de Clientes"</h3>
+        <button onclick="toggleOfferModal()" class="text-zinc-400 hover:text-white font-bold text-sm">✕</button>
+      </div>
+      <p class="text-xs text-zinc-300 leading-relaxed">
+        Depois de validar usando para você mesmo, você pode oferecer esta mesma ferramenta para <strong>corretores, clínicas, distribuidoras e representantes comerciais</strong> da cidade:
+      </p>
+      <div class="space-y-2 text-xs">
+        <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3">
+          <span class="font-extrabold text-white block">1. Pacote Lista de Leads Pronta — R$ 190 a R$ 290</span>
+          <span class="text-zinc-400">Você roda o Radar + Instant Data Scraper e entrega uma planilha limpa com 150 contatos locais segmentados.</span>
+        </div>
+        <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3">
+          <span class="font-extrabold text-amber-400 block">2. App "Radar de Clientes" Personalizado — R$ 490 (Pagamento Único)</span>
+          <span class="text-zinc-400">Você clona este arquivo no GitHub + Vercel com a logo da empresa do cliente e os scripts de venda da equipe dele.</span>
+        </div>
+      </div>
+      <button onclick="toggleOfferModal()" class="w-full bg-amber-500 text-zinc-950 font-black text-xs py-2.5 rounded-xl">
+        Entendi, voltar para prospecção
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let currentNiche = 'pizzaria';
+    let leads = JSON.parse(localStorage.getItem('nectar_radar_leads') || '[]');
+
+    function setPreset(niche, keywords) {
+      currentNiche = niche;
+      document.getElementById('keywordsInput').value = keywords;
+      if (niche === 'pizza' || niche === 'pizzaria') document.getElementById('scriptSelect').value = 'pizza';
+      else if (niche === 'oficina') document.getElementById('scriptSelect').value = 'auto';
+      else document.getElementById('scriptSelect').value = 'geral';
+      updateQueries();
+    }
+
+    function updateQueries() {
+      const city = document.getElementById('cityInput').value.trim();
+      const hood = document.getElementById('neighborhoodInput').value.trim();
+      const ddd = document.getElementById('dddInput').value.trim();
+      const kw = document.getElementById('keywordsInput').value.trim();
+
+      const locationPart = hood ? `"${city}" "${hood}"` : `"${city}"`;
+      const dorkGeneral = `site:instagram.com ${locationPart} (${kw}) -inurl:/p/ -inurl:/reel/ -inurl:/stories/`;
+      const dorkZap = `site:instagram.com ${locationPart} (${kw}) "${ddd}" -inurl:/p/ -inurl:/reel/ -inurl:/stories/`;
+      const mapsQuery = `${kw.replace(/"/g, '').replace(/OR/g, '')} em ${hood ? hood + ', ' : ''}${city}`;
+
+      document.getElementById('dorkPreview').textContent = dorkGeneral;
+      document.getElementById('btnInstaAll').href = `https://www.google.com/search?q=${encodeURIComponent(dorkGeneral)}`;
+      document.getElementById('btnInstaZap').href = `https://www.google.com/search?q=${encodeURIComponent(dorkZap)}`;
+      document.getElementById('btnGoogleMaps').href = `https://www.google.com/maps/search/${encodeURIComponent(mapsQuery)}`;
+    }
+
+    function copyDork() {
+      const text = document.getElementById('dorkPreview').textContent;
+      navigator.clipboard.writeText(text);
+      alert('Comando de busca copiado!');
+    }
+
+    function addLead() {
+      const name = document.getElementById('leadName').value.trim();
+      const insta = document.getElementById('leadInsta').value.trim();
+      const phone = document.getElementById('leadPhone').value.replace(/\D/g, '');
+
+      if (!name) {
+        alert('Digite pelo menos o nome da loja.');
+        return;
+      }
+
+      leads.unshift({
+        id: Date.now(),
+        name,
+        insta: insta ? (insta.startsWith('@') ? insta : '@' + insta) : '-',
+        phone,
+        status: 'Novo',
+        date: new Date().toLocaleDateString('pt-BR')
+      });
+
+      localStorage.setItem('nectar_radar_leads', JSON.stringify(leads));
+      document.getElementById('leadName').value = '';
+      document.getElementById('leadInsta').value = '';
+      document.getElementById('leadPhone').value = '';
+      renderLeads();
+    }
+
+    function buildWhatsAppLink(lead) {
+      const type = document.getElementById('scriptSelect').value;
+      let msg = '';
+      if (type === 'pizza') {
+        msg = `Olá, pessoal da *${lead.name}*! Tudo bem? Vi o perfil de vocês aqui em São Luís. Montei um sistema rápido onde o próprio cliente monta a pizza meia-a-meia no celular sem áudio confuso e envia o pedido pronto no WhatsApp de vocês — *sem mensalidade e sem taxa por pedido*. Posso liberar um teste grátis de 5 dias pra vocês rodarem aí?`;
+      } else if (type === 'auto') {
+        msg = `Olá, pessoal da *${lead.name}*! Tudo bem? Desenvolvi um checklist digital rápido para oficinas e centros automotivos aqui de São Luís onde o mecânico tira foto da peça gasta e o cliente aprova o orçamento em 1 clique no WhatsApp (sem mensalidade). Posso te mandar um vídeo/link de 30 segundos mostrando funcionando?`;
+      } else {
+        msg = `Olá, pessoal da *${lead.name}*! Tudo bem? Sou da *Néctar.IA* aqui de São Luís. Desenvolvemos ferramentas rápidas no WhatsApp (sem mensalidade) para acelerar orçamentos e atendimento comercial. Posso te mostrar um exemplo rápido de como funciona?`;
+      }
+      const cleanPhone = lead.phone.startsWith('55') ? lead.phone : '55' + lead.phone;
+      return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function toggleStatus(id) {
+      leads = leads.map(l => {
+        if (l.id === id) {
+          const next = l.status === 'Novo' ? 'Abordado' : l.status === 'Abordado' ? 'Em Teste' : l.status === 'Em Teste' ? 'Fechado' : 'Novo';
+          return { ...l, status: next };
+        }
+        return l;
+      });
+      localStorage.setItem('nectar_radar_leads', JSON.stringify(leads));
+      renderLeads();
+    }
+
+    function deleteLead(id) {
+      leads = leads.filter(l => l.id !== id);
+      localStorage.setItem('nectar_radar_leads', JSON.stringify(leads));
+      renderLeads();
+    }
+
+    function renderLeads() {
+      const container = document.getElementById('leadsList');
+      if (leads.length === 0) {
+        container.innerHTML = `<p class="text-xs text-zinc-500 text-center py-4">Nenhum cliente salvo ainda. Use os botões acima para buscar no Google/Instagram e salve os melhores aqui.</p>`;
+        return;
+      }
+
+      container.innerHTML = leads.map(lead => {
+        const badgeColor = lead.status === 'Fechado' ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
+                         : lead.status === 'Em Teste' ? 'bg-amber-500/20 text-amber-400 border-amber-500/30'
+                         : lead.status === 'Abordado' ? 'bg-blue-500/20 text-blue-400 border-blue-500/30'
+                         : 'bg-zinc-800 text-zinc-300 border-zinc-700';
+
+        const instaUrl = lead.insta !== '-' ? `https://instagram.com/${lead.insta.replace('@', '')}` : '#';
+
+        return `
+          <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-sm text-white">${lead.name}</span>
+                <button onclick="toggleStatus(${lead.id})" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${badgeColor}">
+                  ${lead.status} ↻
+                </button>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-zinc-400">
+                ${lead.insta !== '-' ? `<a href="${instaUrl}" target="_blank" class="text-amber-400 hover:underline">${lead.insta}</a>` : ''}
+                <span>${lead.phone ? '📱 ' + lead.phone : 'Sem WhatsApp salvo'}</span>
+                <span class="text-[10px] text-zinc-600">${lead.date}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              ${lead.phone ? `
+                <a href="${buildWhatsAppLink(lead)}" target="_blank"
+                   class="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-xs px-3.5 py-2 rounded-xl transition">
+                  📲 Abordar no Zap
+                </a>` : ''}
+              <button onclick="deleteLead(${lead.id})" class="text-zinc-500 hover:text-red-400 text-xs px-2 py-2">
+                ✕
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportCSV() {
+      if (leads.length === 0) {
+        alert('Salve pelo menos 1 contato antes de exportar a planilha.');
+        return;
+      }
+      const header = 'Empresa;Instagram;WhatsApp;Status;Data\n';
+      const rows = leads.map(l => `"${l.name}";"${l.insta}";"${l.phone}";"${l.status}";"${l.date}"`).join('\n');
+      const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'leads-nectar-ia.csv';
+      a.click();
+    }
+
+    function toggleOfferModal() {
+      document.getElementById('offerModal').classList.toggle('hidden');
+    }
+
+    updateQueries();
+    renderLeads();
+  </script>
+</body>
+</html>
