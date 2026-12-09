@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Radar de Clientes — Néctar.IA</title>
+  <title>Radar de Clientes Automático — Néctar.IA</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
@@ -28,9 +28,9 @@
         <div>
           <div class="flex items-center gap-1.5">
             <span class="font-black text-base sm:text-lg tracking-tight text-white">Radar de Clientes</span>
-            <span class="text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-full">Néctar.IA</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-full">Auto • Néctar.IA</span>
           </div>
-          <p class="text-[11px] text-zinc-400">Prospecção Local Sem Bloqueio (Google + Instagram + Maps)</p>
+          <p class="text-[11px] text-zinc-400">Captação Automática Local + Extrator de Instagram</p>
         </div>
       </div>
 
@@ -42,39 +42,42 @@
 
   <main class="max-w-3xl mx-auto px-4 pt-6 space-y-6">
 
-    <!-- BLOCO 1: CONFIGURADOR DE BUSCA -->
+    <!-- BLOCO 1: ALVO & BUSCA AUTOMÁTICA -->
     <section class="bg-[#14151F] border border-zinc-800 rounded-3xl p-5 space-y-4 gold-glow">
       <div class="flex items-center justify-between">
-        <h2 class="text-sm font-black uppercase tracking-wider text-amber-400">1. Escolha o Alvo da Prospecção</h2>
-        <span class="text-[11px] text-zinc-400">100% Grátis • Zero Risco</span>
+        <h2 class="text-sm font-black uppercase tracking-wider text-amber-400">1. Escolha o Nicho e Puxe os Leads</h2>
+        <span class="text-[11px] text-emerald-400 font-bold">● Preenchimento Automático</span>
       </div>
 
-      <!-- ATALHOS RÁPIDOS DE NICHO -->
-      <div class="space-y-1.5">
-        <label class="block text-[11px] font-bold text-zinc-400">Nichos prontos (clique para preencher):</label>
-        <div class="flex flex-wrap gap-1.5">
-          <button onclick="setPreset('pizzaria', '"pizzaria" OR "delivery" OR "hamburgueria"')" class="preset-btn text-xs bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 border border-zinc-700 px-3 py-1.5 rounded-xl font-bold transition">
-            🍕 Pizzarias & Lanches
-          </button>
-          <button onclick="setPreset('oficina', '"oficina" OR "mecânica" OR "autopeças" OR "alinhamento"')" class="preset-btn text-xs bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 border border-zinc-700 px-3 py-1.5 rounded-xl font-bold transition">
-            🔧 Oficinas & Autopeças
-          </button>
-          <button onclick="setPreset('clima', '"refrigeração" OR "ar condicionado" OR "climatização"')" class="preset-btn text-xs bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 border border-zinc-700 px-3 py-1.5 rounded-xl font-bold transition">
-            ❄️ Ar-Condicionado
-          </button>
-          <button onclick="setPreset('vidracaria', '"vidraçaria" OR "serralheria" OR "marcenaria" OR "móveis planejados"')" class="preset-btn text-xs bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 border border-zinc-700 px-3 py-1.5 rounded-xl font-bold transition">
-            📐 Vidraçaria & Marcenaria
-          </button>
-          <button onclick="setPreset('pet', '"pet shop" OR "banho e tosa" OR "clínica veterinária"')" class="preset-btn text-xs bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 border border-zinc-700 px-3 py-1.5 rounded-xl font-bold transition">
-            🐾 Pet Shop & Vet
-          </button>
-          <button onclick="setPreset('deposito', '"material de construção" OR "depósito" OR "madeireira"')" class="preset-btn text-xs bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 border border-zinc-700 px-3 py-1.5 rounded-xl font-bold transition">
-            🧱 Depósitos & Construção
-          </button>
-        </div>
+      <!-- NICHOS PRONTOS -->
+      <div class="flex flex-wrap gap-1.5">
+        <button onclick="setPreset('pizzaria', 'pizza|pizzaria|hamburgueria|lanchonete', '&quot;pizzaria&quot; OR &quot;delivery&quot; OR &quot;hamburgueria&quot;')"
+                class="text-xs bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 border border-zinc-700 px-3 py-1.5 rounded-xl font-bold transition">
+          🍕 Pizzarias & Lanches
+        </button>
+        <button onclick="setPreset('oficina', 'oficina|mecanica|automotivo|autopecas|pneus', '&quot;oficina&quot; OR &quot;mecânica&quot; OR &quot;autopeças&quot; OR &quot;alinhamento&quot;')"
+                class="text-xs bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 border border-zinc-700 px-3 py-1.5 rounded-xl font-bold transition">
+          🔧 Oficinas & Autopeças
+        </button>
+        <button onclick="setPreset('clima', 'refrigeracao|ar condicionado|climatizacao', '&quot;refrigeração&quot; OR &quot;ar condicionado&quot; OR &quot;climatização&quot;')"
+                class="text-xs bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 border border-zinc-700 px-3 py-1.5 rounded-xl font-bold transition">
+          ❄️ Ar-Condicionado
+        </button>
+        <button onclick="setPreset('vidracaria', 'vidracaria|serralheria|marcenaria|moveis', '&quot;vidraçaria&quot; OR &quot;serralheria&quot; OR &quot;marcenaria&quot;')"
+                class="text-xs bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 border border-zinc-700 px-3 py-1.5 rounded-xl font-bold transition">
+          📐 Vidraçaria & Marcenaria
+        </button>
+        <button onclick="setPreset('pet', 'pet|veterinaria|banho e tosa', '&quot;pet shop&quot; OR &quot;banho e tosa&quot; OR &quot;clínica veterinária&quot;')"
+                class="text-xs bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 border border-zinc-700 px-3 py-1.5 rounded-xl font-bold transition">
+          🐾 Pet Shop & Vet
+        </button>
+        <button onclick="setPreset('deposito', 'construcao|deposito|madeireira|ferragens', '&quot;material de construção&quot; OR &quot;depósito&quot; OR &quot;madeireira&quot;')"
+                class="text-xs bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 border border-zinc-700 px-3 py-1.5 rounded-xl font-bold transition">
+          🧱 Depósitos & Obra
+        </button>
       </div>
 
-      <!-- CAMPOS DE CIDADE, BAIRRO E PALAVRAS -->
+      <!-- CIDADE, BAIRRO E DDD -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div>
           <label class="block text-[11px] font-bold text-zinc-400 mb-1">Cidade Alvo</label>
@@ -83,101 +86,92 @@
         </div>
         <div>
           <label class="block text-[11px] font-bold text-zinc-400 mb-1">Bairro (Opcional)</label>
-          <input id="neighborhoodInput" type="text" placeholder="Ex: Cohama, Turu, Renascença..." oninput="updateQueries()"
+          <input id="neighborhoodInput" type="text" placeholder="Ex: Cohama, Turu..." oninput="updateQueries()"
                  class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
         </div>
         <div>
-          <label class="block text-[11px] font-bold text-zinc-400 mb-1">DDD (Filtrar c/ Zap na Bio)</label>
+          <label class="block text-[11px] font-bold text-zinc-400 mb-1">DDD Local</label>
           <input id="dddInput" type="text" value="98" oninput="updateQueries()"
                  class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
         </div>
       </div>
 
-      <div>
-        <label class="block text-[11px] font-bold text-zinc-400 mb-1">Palavras-chave do Nicho (pode editar livremente)</label>
-        <input id="keywordsInput" type="text" value='"pizzaria" OR "delivery" OR "hamburgueria"' oninput="updateQueries()"
-               class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-amber-300 font-mono outline-none" />
+      <!-- BOTÃO PRINCIPAL: BUSCA AUTOMÁTICA DE 15 EMPRESAS -->
+      <div class="pt-1 space-y-2.5">
+        <button id="btnAutoFetch" onclick="autoFetchLocalLeads()"
+                class="w-full bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-zinc-950 font-black text-sm py-3.5 px-4 rounded-2xl shadow-lg shadow-amber-500/20 transition active:scale-95 flex items-center justify-center gap-2">
+          <span>⚡ Puxar 15 Empresas Automaticamente Agora</span>
+        </button>
+        <p id="fetchStatus" class="text-[11px] text-center text-zinc-400 hidden"></p>
       </div>
 
-      <!-- BOTÕES DE DISPARO DE BUSCA EM 1 CLIQUE -->
-      <div class="pt-2 space-y-2.5">
-        <span class="block text-[11px] font-bold text-zinc-400">Clique para abrir a lista filtrada direto no Google / Maps:</span>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <a id="btnInstaAll" href="#" target="_blank"
-             class="bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs py-3 px-4 rounded-xl text-center transition active:scale-95 flex items-center justify-center gap-1.5">
-            <span>📸 Perfis Instagram (Geral)</span>
-          </a>
+      <!-- BUSCAS RÁPIDAS NO GOOGLE / INSTAGRAM -->
+      <div class="pt-2 border-t border-zinc-800/80 space-y-2">
+        <span class="block text-[11px] font-bold text-zinc-400">Ou abra a busca filtrada de Instagram no Google para extrair em lote:</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <a id="btnInstaZap" href="#" target="_blank"
-             class="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-xs py-3 px-4 rounded-xl text-center transition active:scale-95 flex items-center justify-center gap-1.5">
-            <span>📲 Instagram c/ DDD na Bio</span>
+             class="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 font-bold text-xs py-2.5 px-3 rounded-xl text-center transition">
+            📲 1. Abrir Perfis Instagram c/ DDD 98 no Google
           </a>
-          <a id="btnGoogleMaps" href="#" target="_blank"
-             class="bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700 font-bold text-xs py-3 px-4 rounded-xl text-center transition active:scale-95 flex items-center justify-center gap-1.5">
-            <span>📍 Google Maps + Telefones</span>
-          </a>
+          <button onclick="toggleBatchBox()"
+                  class="bg-zinc-800 hover:bg-zinc-700 text-amber-300 border border-zinc-700 font-bold text-xs py-2.5 px-3 rounded-xl text-center transition">
+            📋 2. Colar Página Copiada (Extrair Automático)
+          </button>
         </div>
       </div>
 
-      <!-- CAIXA DO COMANDO GERADO (PARA COPIAR SE QUISER) -->
-      <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-3 flex items-center justify-between gap-2">
-        <code id="dorkPreview" class="text-[11px] text-zinc-400 break-all"></code>
-        <button onclick="copyDork()" class="shrink-0 bg-zinc-800 hover:bg-zinc-700 text-amber-400 text-[11px] font-bold px-3 py-1.5 rounded-lg transition">
-          Copiar Comando
+      <!-- CAIXA DE EXTRAÇÃO EM LOTE (CTRL+A / CTRL+V) -->
+      <div id="batchBox" class="hidden bg-zinc-950 border border-amber-500/40 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-amber-400">Extrator Automático em Lote (Zero Digitação)</span>
+          <button onclick="toggleBatchBox()" class="text-xs text-zinc-400 hover:text-white">✕</button>
+        </div>
+        <p class="text-[11px] text-zinc-400">
+          Na aba do Google que abriu, aperte <strong class="text-white">Ctrl + A</strong> (selecionar tudo) e <strong class="text-white">Ctrl + C</strong> (copiar). Depois cole aqui abaixo e clique em extrair — o sistema puxa todos os <code class="text-amber-300">@usuarios</code> e telefones sozinho:
+        </p>
+        <textarea id="batchPasteInput" rows="4" placeholder="Cole aqui (Ctrl + V) o conteúdo copiado da página de resultados do Google..."
+                  class="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-3 text-xs text-zinc-200 outline-none focus:border-amber-500"></textarea>
+        <button onclick="parseBatchResults()"
+                class="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-xs py-2.5 rounded-xl transition">
+          ✨ Extrair e Preencher Lista Automaticamente
         </button>
       </div>
     </section>
 
-    <!-- BLOCO 2: CRM RÁPIDO DE PROSPECÇÃO (SALVA NO NAVEGADOR) -->
+    <!-- BLOCO 2: LISTA DE LEADS PREENCHIDA AUTOMATICAMENTE -->
     <section class="bg-[#14151F] border border-zinc-800 rounded-3xl p-5 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h2 class="text-sm font-black uppercase tracking-wider text-amber-400">2. Mini-CRM de Abordagem Rápida</h2>
-          <p class="text-xs text-zinc-400">Achou um perfil bom? Salve aqui e dispare a abordagem pronta no WhatsApp em 1 toque.</p>
+          <h2 class="text-sm font-black uppercase tracking-wider text-amber-400">2. Lista de Prospecção (<span id="leadCount">0</span> leads)</h2>
+          <p class="text-xs text-zinc-400">Clique no botão verde para disparar a mensagem pronta da Néctar.IA no WhatsApp.</p>
         </div>
-        <button onclick="exportCSV()" class="self-start sm:self-auto bg-zinc-800 hover:bg-zinc-700 text-emerald-400 border border-emerald-500/30 font-bold text-xs px-3 py-2 rounded-xl transition">
-          📥 Baixar Planilha (CSV)
-        </button>
-      </div>
-
-      <!-- FORMULÁRIO DE ADIÇÃO RÁPIDA DE LEAD -->
-      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-zinc-950/70 p-3.5 rounded-2xl border border-zinc-800/80">
-        <input id="leadName" type="text" placeholder="Nome da Loja (ex: Pizzaria Bella)"
-               class="sm:col-span-4 bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white outline-none" />
-        <input id="leadInsta" type="text" placeholder="@instagram"
-               class="sm:col-span-3 bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white outline-none" />
-        <input id="leadPhone" type="tel" placeholder="WhatsApp (ex: 98988887777)"
-               class="sm:col-span-3 bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white outline-none" />
-        <button onclick="addLead()"
-                class="sm:col-span-2 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs py-2 px-3 rounded-xl transition">
-          + Salvar
-        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="exportCSV()" class="bg-zinc-800 hover:bg-zinc-700 text-emerald-400 border border-emerald-500/30 font-bold text-xs px-3 py-2 rounded-xl transition">
+            📥 Baixar CSV
+          </button>
+          <button onclick="clearLeads()" class="bg-zinc-900 hover:bg-red-950/50 text-zinc-400 hover:text-red-400 border border-zinc-800 font-bold text-xs px-3 py-2 rounded-xl transition">
+            Limpar
+          </button>
+        </div>
       </div>
 
       <!-- SELETOR DE SCRIPT DE ABORDAGEM -->
-      <div class="flex flex-wrap items-center gap-2 text-xs">
-        <span class="text-zinc-400 font-bold">Script automático do botão Zap:</span>
-        <select id="scriptSelect" class="bg-zinc-900 border border-zinc-700 text-amber-300 font-bold rounded-xl px-3 py-1.5 text-xs outline-none">
+      <div class="flex flex-wrap items-center gap-2 text-xs bg-zinc-950/70 p-3 rounded-2xl border border-zinc-800/80">
+        <span class="text-zinc-400 font-bold">Mensagem automática do botão Zap:</span>
+        <select id="scriptSelect" onchange="renderLeads()" class="bg-zinc-900 border border-zinc-700 text-amber-300 font-bold rounded-xl px-3 py-1.5 text-xs outline-none">
           <option value="pizza">🍕 Oferta PizzaCheck (Sem taxa de app + Teste 5 dias)</option>
           <option value="auto">🔧 Oferta AutoCheck Pro (Orçamento com foto no Zap)</option>
           <option value="geral">🚀 Oferta Sistema Sob Medida Néctar.IA</option>
         </select>
       </div>
 
-      <!-- LISTA DE LEADS SALVOS -->
+      <!-- LISTA DE CARDS -->
       <div id="leadsList" class="space-y-2.5"></div>
-    </section>
-
-    <!-- DICA DE EXTRAÇÃO EM MASSA GRATUITA -->
-    <section class="bg-zinc-900/60 border border-zinc-800 rounded-2xl p-4 space-y-1.5">
-      <h3 class="text-xs font-extrabold text-amber-400">💡 Dica para puxar 100+ contatos de uma vez (Grátis no PC):</h3>
-      <p class="text-xs text-zinc-400 leading-relaxed">
-        No Google Chrome do computador, instale a extensão gratuita <strong class="text-zinc-200">Instant Data Scraper</strong>. Clique em <strong class="text-zinc-200">"Perfis Instagram (Geral)"</strong> acima, abra a extensão e ela extrai automaticamente todos os <code class="text-amber-300">@usuarios</code>, nomes e bios da página para Excel/CSV sem tocar na sua conta do Instagram.
-      </p>
     </section>
 
   </main>
 
-  <!-- MODAL: COMO VENDER ISSO COMO PRODUTO DA NÉCTAR.IA -->
+  <!-- MODAL: MODO PRODUTO -->
   <div id="offerModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-[#14151F] border border-amber-500/40 rounded-3xl max-w-lg w-full p-6 space-y-4">
       <div class="flex items-center justify-between">
@@ -185,98 +179,211 @@
         <button onclick="toggleOfferModal()" class="text-zinc-400 hover:text-white font-bold text-sm">✕</button>
       </div>
       <p class="text-xs text-zinc-300 leading-relaxed">
-        Depois de validar usando para você mesmo, você pode oferecer esta mesma ferramenta para <strong>corretores, clínicas, distribuidoras e representantes comerciais</strong> da cidade:
+        Depois de validar usando para você mesmo, você pode vender esta ferramenta para <strong>corretores, distribuidoras, clínicas e representantes comerciais</strong> da cidade:
       </p>
       <div class="space-y-2 text-xs">
         <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3">
-          <span class="font-extrabold text-white block">1. Pacote Lista de Leads Pronta — R$ 190 a R$ 290</span>
-          <span class="text-zinc-400">Você roda o Radar + Instant Data Scraper e entrega uma planilha limpa com 150 contatos locais segmentados.</span>
+          <span class="font-extrabold text-white block">1. Lista de Leads Pronta — R$ 190 a R$ 290</span>
+          <span class="text-zinc-400">Você puxa 100+ contatos segmentados pelo Radar e entrega a planilha CSV pronta para a equipe comercial do cliente ligar/chamar no Zap.</span>
         </div>
         <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3">
           <span class="font-extrabold text-amber-400 block">2. App "Radar de Clientes" Personalizado — R$ 490 (Pagamento Único)</span>
-          <span class="text-zinc-400">Você clona este arquivo no GitHub + Vercel com a logo da empresa do cliente e os scripts de venda da equipe dele.</span>
+          <span class="text-zinc-400">Você clona este arquivo no GitHub + Vercel com a logo da empresa compradora e os scripts de venda dela.</span>
         </div>
       </div>
       <button onclick="toggleOfferModal()" class="w-full bg-amber-500 text-zinc-950 font-black text-xs py-2.5 rounded-xl">
-        Entendi, voltar para prospecção
+        Voltar para prospecção
       </button>
     </div>
   </div>
 
   <script>
     let currentNiche = 'pizzaria';
-    let leads = JSON.parse(localStorage.getItem('nectar_radar_leads') || '[]');
+    let currentRegex = 'pizza|pizzaria|hamburgueria|lanchonete';
+    let currentDorkKw = '"pizzaria" OR "delivery" OR "hamburgueria"';
+    let leads = JSON.parse(localStorage.getItem('nectar_radar_leads_v2') || '[]');
 
-    function setPreset(niche, keywords) {
+    function setPreset(niche, regex, dorkKw) {
       currentNiche = niche;
-      document.getElementById('keywordsInput').value = keywords;
-      if (niche === 'pizza' || niche === 'pizzaria') document.getElementById('scriptSelect').value = 'pizza';
+      currentRegex = regex;
+      currentDorkKw = dorkKw;
+      if (niche === 'pizzaria') document.getElementById('scriptSelect').value = 'pizza';
       else if (niche === 'oficina') document.getElementById('scriptSelect').value = 'auto';
       else document.getElementById('scriptSelect').value = 'geral';
       updateQueries();
     }
 
     function updateQueries() {
-      const city = document.getElementById('cityInput').value.trim();
+      const city = document.getElementById('cityInput').value.trim() || 'São Luís';
       const hood = document.getElementById('neighborhoodInput').value.trim();
-      const ddd = document.getElementById('dddInput').value.trim();
-      const kw = document.getElementById('keywordsInput').value.trim();
-
+      const ddd = document.getElementById('dddInput').value.trim() || '98';
       const locationPart = hood ? `"${city}" "${hood}"` : `"${city}"`;
-      const dorkGeneral = `site:instagram.com ${locationPart} (${kw}) -inurl:/p/ -inurl:/reel/ -inurl:/stories/`;
-      const dorkZap = `site:instagram.com ${locationPart} (${kw}) "${ddd}" -inurl:/p/ -inurl:/reel/ -inurl:/stories/`;
-      const mapsQuery = `${kw.replace(/"/g, '').replace(/OR/g, '')} em ${hood ? hood + ', ' : ''}${city}`;
-
-      document.getElementById('dorkPreview').textContent = dorkGeneral;
-      document.getElementById('btnInstaAll').href = `https://www.google.com/search?q=${encodeURIComponent(dorkGeneral)}`;
+      const dorkZap = `site:instagram.com ${locationPart} (${currentDorkKw}) "${ddd}" -inurl:/p/ -inurl:/reel/ -inurl:/stories/`;
       document.getElementById('btnInstaZap').href = `https://www.google.com/search?q=${encodeURIComponent(dorkZap)}`;
-      document.getElementById('btnGoogleMaps').href = `https://www.google.com/maps/search/${encodeURIComponent(mapsQuery)}`;
     }
 
-    function copyDork() {
-      const text = document.getElementById('dorkPreview').textContent;
-      navigator.clipboard.writeText(text);
-      alert('Comando de busca copiado!');
+    // 1. BUSCA AUTOMÁTICA VIA OVERPASS API (OPENSTREETMAP - GRATUITO E SEM BLOQUEIO)
+    async function autoFetchLocalLeads() {
+      const btn = document.getElementById('btnAutoFetch');
+      const status = document.getElementById('fetchStatus');
+      const city = document.getElementById('cityInput').value.trim() || 'São Luís';
+      const hood = document.getElementById('neighborhoodInput').value.trim().toLowerCase();
+
+      btn.disabled = true;
+      btn.innerHTML = '⏳ Varrendo estabelecimentos em ' + city + '...';
+      status.classList.remove('hidden');
+      status.textContent = 'Conectando ao banco de dados aberto de comércios locais...';
+
+      // Bounding box de São Luís - MA (cobre toda a ilha)
+      const bbox = '-2.65,-44.36,-2.47,-44.18';
+      const query = `
+        [out:json][timeout:15];
+        (
+          node["name"~"${currentRegex}",i](${bbox});
+          way["name"~"${currentRegex}",i](${bbox});
+        );
+        out center 40;
+      `;
+
+      try {
+        const res = await fetch('https://overpass-api.de/api/interpreter', {
+          method: 'POST',
+          body: query
+        });
+        const data = await res.json();
+        let elements = (data.elements || []).filter(el => el.tags && el.tags.name);
+
+        if (hood) {
+          const filtered = elements.filter(el => JSON.stringify(el.tags).toLowerCase().includes(hood));
+          if (filtered.length > 0) elements = filtered;
+        }
+
+        // Embaralha levemente e pega 15 únicos
+        const seenNames = new Set(leads.map(l => l.name.toLowerCase()));
+        let added = 0;
+
+        for (const el of elements) {
+          if (added >= 15) break;
+          const name = el.tags.name.trim();
+          if (seenNames.has(name.toLowerCase())) continue;
+          seenNames.add(name.toLowerCase());
+
+          const rawPhone = el.tags['contact:whatsapp'] || el.tags.phone || el.tags['contact:phone'] || '';
+          const cleanPhone = rawPhone.replace(/\D/g, '');
+          const suburb = el.tags['addr:suburb'] || el.tags['addr:street'] || city;
+          const instaTag = el.tags['contact:instagram'] || '';
+
+          leads.unshift({
+            id: Date.now() + Math.random(),
+            name,
+            insta: instaTag ? (instaTag.startsWith('@') ? instaTag : '@' + instaTag.replace(/.*instagram\.com\//, '').replace(/\//g, '')) : '',
+            phone: cleanPhone,
+            suburb,
+            status: 'Novo',
+            source: 'Auto Mapa'
+          });
+          added++;
+        }
+
+        saveAndRender();
+        status.textContent = added > 0
+          ? `✅ ${added} empresas reais carregadas automaticamente! Use os botões abaixo para achar o Zap/Insta ou abordar direto.`
+          : '⚠️ Nenhuma empresa nova encontrada com esse filtro de bairro. Tente limpar o campo Bairro e clicar novamente.';
+      } catch (err) {
+        status.textContent = '⚠️ Servidor de mapas ocupado no momento. Tente novamente em 5 segundos ou use o Extrator em Lote do Google acima.';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '⚡ Puxar 15 Empresas Automaticamente Agora';
+      }
     }
 
-    function addLead() {
-      const name = document.getElementById('leadName').value.trim();
-      const insta = document.getElementById('leadInsta').value.trim();
-      const phone = document.getElementById('leadPhone').value.replace(/\D/g, '');
+    // 2. EXTRATOR AUTOMÁTICO EM LOTE (CTRL+A / CTRL+V DO GOOGLE)
+    function toggleBatchBox() {
+      document.getElementById('batchBox').classList.toggle('hidden');
+    }
 
-      if (!name) {
-        alert('Digite pelo menos o nome da loja.');
+    function parseBatchResults() {
+      const raw = document.getElementById('batchPasteInput').value;
+      if (!raw.trim()) {
+        alert('Cole primeiro o texto copiado da página de resultados do Google.');
         return;
       }
 
-      leads.unshift({
-        id: Date.now(),
-        name,
-        insta: insta ? (insta.startsWith('@') ? insta : '@' + insta) : '-',
-        phone,
-        status: 'Novo',
-        date: new Date().toLocaleDateString('pt-BR')
+      const ddd = document.getElementById('dddInput').value.trim() || '98';
+      const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+      const seen = new Set(leads.map(l => l.insta.toLowerCase()));
+      let extractedCount = 0;
+
+      // Procura padrões de @usuario ou instagram.com/usuario e telefones próximos
+      const instaRegex = /(?:instagram\.com\/|@)([a-zA-Z0-9._]{3,30})/g;
+      const phoneRegex = new RegExp(`(?:\\+?55\\s*)?\\(?${ddd}\\)?\\s*9?\\d{4}[-.\\s]?\\d{4}`, 'g');
+
+      const fullText = lines.join(' \n ');
+      let match;
+      const foundHandles = [];
+
+      while ((match = instaRegex.exec(fullText)) !== null) {
+        const handle = match[1].toLowerCase();
+        if (['p', 'reel', 'reels', 'stories', 'explore', 'accounts', 'about', 'legal'].includes(handle)) continue;
+        if (!foundHandles.some(h => h.handle === handle)) {
+          foundHandles.push({ handle, index: match.index });
+        }
+      }
+
+      foundHandles.slice(0, 20).forEach(item => {
+        const tag = '@' + item.handle;
+        if (seen.has(tag)) return;
+        seen.add(tag);
+
+        // Pega um trecho ao redor da ocorrência para achar telefone e nome
+        const snippet = fullText.slice(Math.max(0, item.index - 120), Math.min(fullText.length, item.index + 260));
+        const phoneMatch = snippet.match(phoneRegex);
+        const cleanPhone = phoneMatch ? phoneMatch[0].replace(/\D/g, '') : '';
+
+        leads.unshift({
+          id: Date.now() + Math.random(),
+          name: item.handle.replace(/[._]/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
+          insta: tag,
+          phone: cleanPhone,
+          suburb: document.getElementById('cityInput').value.trim() || 'São Luís',
+          status: 'Novo',
+          source: 'Insta Google'
+        });
+        extractedCount++;
       });
 
-      localStorage.setItem('nectar_radar_leads', JSON.stringify(leads));
-      document.getElementById('leadName').value = '';
-      document.getElementById('leadInsta').value = '';
-      document.getElementById('leadPhone').value = '';
-      renderLeads();
+      if (extractedCount === 0) {
+        alert('Não encontrei novos perfis @instagram no texto colado. Certifique-se de dar Ctrl+A e Ctrl+C na página de resultados do Google.');
+        return;
+      }
+
+      document.getElementById('batchPasteInput').value = '';
+      document.getElementById('batchBox').classList.add('hidden');
+      saveAndRender();
+      alert(`✨ ${extractedCount} perfis do Instagram extraídos e preenchidos automaticamente!`);
     }
 
     function buildWhatsAppLink(lead) {
       const type = document.getElementById('scriptSelect').value;
       let msg = '';
       if (type === 'pizza') {
-        msg = `Olá, pessoal da *${lead.name}*! Tudo bem? Vi o perfil de vocês aqui em São Luís. Montei um sistema rápido onde o próprio cliente monta a pizza meia-a-meia no celular sem áudio confuso e envia o pedido pronto no WhatsApp de vocês — *sem mensalidade e sem taxa por pedido*. Posso liberar um teste grátis de 5 dias pra vocês rodarem aí?`;
+        msg = `Olá, pessoal da *${lead.name}*! Tudo bem? Sou da *Néctar.IA* aqui em São Luís. Montei um sistema rápido onde o próprio cliente monta a pizza meia-a-meia no celular sem áudio confuso e envia o pedido pronto no WhatsApp de vocês — *sem mensalidade e sem taxa por pedido*. Posso liberar um teste grátis de 5 dias pra vocês rodarem aí?`;
       } else if (type === 'auto') {
-        msg = `Olá, pessoal da *${lead.name}*! Tudo bem? Desenvolvi um checklist digital rápido para oficinas e centros automotivos aqui de São Luís onde o mecânico tira foto da peça gasta e o cliente aprova o orçamento em 1 clique no WhatsApp (sem mensalidade). Posso te mandar um vídeo/link de 30 segundos mostrando funcionando?`;
+        msg = `Olá, pessoal da *${lead.name}*! Tudo bem? Sou da *Néctar.IA* aqui em São Luís. Desenvolvi um checklist digital rápido para oficinas onde o mecânico tira foto da peça gasta e o cliente aprova o orçamento em 1 clique no WhatsApp (sem mensalidade). Posso te mandar um link de demonstração de 30 segundos?`;
       } else {
         msg = `Olá, pessoal da *${lead.name}*! Tudo bem? Sou da *Néctar.IA* aqui de São Luís. Desenvolvemos ferramentas rápidas no WhatsApp (sem mensalidade) para acelerar orçamentos e atendimento comercial. Posso te mostrar um exemplo rápido de como funciona?`;
       }
       const cleanPhone = lead.phone.startsWith('55') ? lead.phone : '55' + lead.phone;
       return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function editPhone(id) {
+      const current = leads.find(l => l.id === id);
+      const input = prompt(`Digite o WhatsApp de ${current.name} (com DDD 98):`, current.phone || '98');
+      if (input !== null) {
+        current.phone = input.replace(/\D/g, '');
+        saveAndRender();
+      }
     }
 
     function toggleStatus(id) {
@@ -287,20 +394,32 @@
         }
         return l;
       });
-      localStorage.setItem('nectar_radar_leads', JSON.stringify(leads));
-      renderLeads();
+      saveAndRender();
     }
 
     function deleteLead(id) {
       leads = leads.filter(l => l.id !== id);
-      localStorage.setItem('nectar_radar_leads', JSON.stringify(leads));
+      saveAndRender();
+    }
+
+    function clearLeads() {
+      if (confirm('Deseja limpar toda a lista atual?')) {
+        leads = [];
+        saveAndRender();
+      }
+    }
+
+    function saveAndRender() {
+      localStorage.setItem('nectar_radar_leads_v2', JSON.stringify(leads));
       renderLeads();
     }
 
     function renderLeads() {
       const container = document.getElementById('leadsList');
+      document.getElementById('leadCount').textContent = leads.length;
+
       if (leads.length === 0) {
-        container.innerHTML = `<p class="text-xs text-zinc-500 text-center py-4">Nenhum cliente salvo ainda. Use os botões acima para buscar no Google/Instagram e salve os melhores aqui.</p>`;
+        container.innerHTML = `<p class="text-xs text-zinc-500 text-center py-6">Clique no botão amarelo <strong class="text-amber-400">"⚡ Puxar 15 Empresas Automaticamente Agora"</strong> acima para preencher sua lista em segundos.</p>`;
         return;
       }
 
@@ -310,30 +429,40 @@
                          : lead.status === 'Abordado' ? 'bg-blue-500/20 text-blue-400 border-blue-500/30'
                          : 'bg-zinc-800 text-zinc-300 border-zinc-700';
 
-        const instaUrl = lead.insta !== '-' ? `https://instagram.com/${lead.insta.replace('@', '')}` : '#';
+        const instaUrl = lead.insta
+          ? `https://instagram.com/${lead.insta.replace('@', '')}`
+          : `https://www.google.com/search?q=${encodeURIComponent(`site:instagram.com "${lead.name}" "São Luís"`)}`;
 
         return `
           <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="space-y-1">
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
                 <span class="font-extrabold text-sm text-white">${lead.name}</span>
                 <button onclick="toggleStatus(${lead.id})" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${badgeColor}">
                   ${lead.status} ↻
                 </button>
+                <span class="text-[10px] text-zinc-500 bg-zinc-900 px-2 py-0.5 rounded-md">${lead.suburb || 'São Luís'}</span>
               </div>
-              <div class="flex items-center gap-3 text-xs text-zinc-400">
-                ${lead.insta !== '-' ? `<a href="${instaUrl}" target="_blank" class="text-amber-400 hover:underline">${lead.insta}</a>` : ''}
-                <span>${lead.phone ? '📱 ' + lead.phone : 'Sem WhatsApp salvo'}</span>
-                <span class="text-[10px] text-zinc-600">${lead.date}</span>
+              <div class="flex flex-wrap items-center gap-3 text-xs text-zinc-400">
+                <a href="${instaUrl}" target="_blank" class="text-amber-400 hover:underline font-semibold">
+                  ${lead.insta ? lead.insta : '🔍 Achar Insta'}
+                </a>
+                <button onclick="editPhone(${lead.id})" class="hover:text-white underline decoration-dotted">
+                  ${lead.phone ? '📱 ' + lead.phone : '+ Colocar Zap'}
+                </button>
               </div>
             </div>
 
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 shrink-0">
               ${lead.phone ? `
                 <a href="${buildWhatsAppLink(lead)}" target="_blank"
                    class="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-xs px-3.5 py-2 rounded-xl transition">
                   📲 Abordar no Zap
-                </a>` : ''}
+                </a>` : `
+                <a href="https://www.google.com/search?q=${encodeURIComponent(`"${lead.name}" São Luís WhatsApp telefone`)}" target="_blank"
+                   class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-xs px-3 py-2 rounded-xl transition">
+                  🔎 Ver Telefone
+                </a>`}
               <button onclick="deleteLead(${lead.id})" class="text-zinc-500 hover:text-red-400 text-xs px-2 py-2">
                 ✕
               </button>
@@ -345,11 +474,11 @@
 
     function exportCSV() {
       if (leads.length === 0) {
-        alert('Salve pelo menos 1 contato antes de exportar a planilha.');
+        alert('Puxe ou adicione leads antes de baixar a planilha.');
         return;
       }
-      const header = 'Empresa;Instagram;WhatsApp;Status;Data\n';
-      const rows = leads.map(l => `"${l.name}";"${l.insta}";"${l.phone}";"${l.status}";"${l.date}"`).join('\n');
+      const header = 'Empresa;Instagram;WhatsApp;Bairro;Status\n';
+      const rows = leads.map(l => `"${l.name}";"${l.insta || '-'}";"${l.phone || '-'}";"${l.suburb || 'São Luís'}";"${l.status}"`).join('\n');
       const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
